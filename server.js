@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const helmet = require("helmet");
 const bcrypt = require("bcryptjs");
-const Admin = require("./models/Admin");
+const Admin = require("./Admin");
 
 const app = express();
 app.disable("x-powered-by");
