@@ -1,35 +1,69 @@
-# Dealzy frontend
+# Dealzy Node.js + Express + MongoDB backend
 
-Responsive ecommerce storefront + browser admin panel.
+Compatible with the uploaded Dealzy frontend's API contract:
+- `GET /api/products` — public product list
+- `POST /api/products` — create product (admin JWT required)
+- `PUT /api/products/:id` — update product (admin JWT required)
+- `DELETE /api/products/:id` — delete product (admin JWT required)
+- `POST /api/auth/login` — returns `{ token, user }`
+- `GET /api/health` — API/database health check
 
-## Files
-- `index.html`, `style.css`, `app.js` — storefront with 4-slide auto hero, 2-column product grid with 16 demo items (8 rows when all items are shown), search, category filter and bag counter.
-- `login.html`, `login.js` — admin login.
-- `admin.html`, `admin.css`, `admin.js` — add, edit and delete products.
-- `api.js` — API integration and local demo fallback.
+## 1. Requirements
+- Node.js 18+
+- MongoDB Atlas database (or local MongoDB)
 
-## Run
-Open `index.html` with a local static server (recommended: VS Code Live Server), or deploy this folder to Render Static Sites, Netlify, or another static host.
+## 2. Install and configure
+```bash
+npm install
+cp .env.example .env
+```
+Edit `.env` and set:
+- `MONGODB_URI`: your MongoDB connection string
+- `JWT_SECRET`: a random secret of at least 32 characters
+- `ADMIN_USERNAME` and `ADMIN_PASSWORD`: your admin login
+- `CORS_ORIGINS`: comma-separated frontend origins
 
-## Connect your Render backend
-Open `api.js` and replace:
-`https://YOUR-RENDER-SERVICE.onrender.com/api`
-with your deployed backend API base URL, e.g. `https://dealzy-api.onrender.com/api`.
+The initial admin is created automatically on first startup. The example credentials are `Admin` / `Admin12-` to match the supplied frontend demo. Change the password before deploying publicly. Existing admin passwords are not overwritten on later restarts.
 
-Expected backend routes:
-- `GET /products` → array of products or `{ "products": [...] }`
-- `POST /products` → create product; JSON body: `{name, category, price, oldPrice, badge, image}`
-- `PUT /products/:id` → update product
-- `DELETE /products/:id` → delete product
-- `POST /auth/login` → `{ "token": "...", "user": {"username":"Admin"} }`
+## 3. Run locally
+```bash
+npm run dev
+```
+API runs at `http://localhost:5000`. Test `http://localhost:5000/api/health`.
 
-Enable CORS on your backend for the deployed frontend origin. The frontend sends JSON requests. Adjust the route paths and payload mapping in `api.js` if your backend uses a different contract.
+## 4. Connect the frontend
+In the frontend `api.js`, set:
+```js
+const API_BASE_URL = "http://localhost:5000/api";
+```
+For deployment, use your Render service URL, e.g. `https://your-service.onrender.com/api`.
 
-## Demo login
-Username: `Admin`
-Password: `Admin12-`
+**Important frontend authentication change:** The admin product write requests must send the login token. In the `request()` function in `api.js`, include this header:
+```js
+const token = sessionStorage.getItem("dealzy_admin_token");
+headers: {
+  "Content-Type": "application/json",
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  ...(options.headers || {})
+}
+```
+The backend deliberately protects product creation, updates, and deletion. Do not remove this authorization header.
 
-When the API URL is still the placeholder or API calls fail, demo products and changes are stored in this browser's localStorage. This is a frontend demo fallback, not shared database storage.
+## 5. Deploy on Render
+1. Push this folder to a GitHub repository.
+2. Create a Render **Web Service** from that repository.
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Add the environment variables from `.env` in Render's Environment settings.
+6. Set `CORS_ORIGINS` to the exact deployed frontend origin, e.g. `https://your-site.netlify.app` (no trailing slash).
+7. Deploy and verify `/api/health`.
 
-## Important security note
-The demo login is intentionally client-side for preview only. Do not use hard-coded credentials or client-side authentication in production. Implement password hashing, session/token validation, authorization middleware, and protected product routes on your backend. Never expose admin secrets in frontend JavaScript.
+Do not upload `.env` or commit database credentials to GitHub.
+
+## Security
+- Passwords are hashed with bcrypt before storage.
+- Login returns a signed JWT; product write routes validate it.
+- Login attempts are rate limited.
+- Helmet security headers, input validation, CORS allow-list and JSON size limit are enabled.
+- The public frontend may read the catalogue, but only authenticated admins can change it.
+- This is a product catalogue/admin API, not a complete checkout/payment/order system.
