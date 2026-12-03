@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014"><title>Dealzy — Discover the deal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">D</span>dealzy<span class="brand-dot">.</span></a>
+  <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#products">Shop</a><a href="#deals">Deals</a><a href="#footer">Contact</a></nav>
+  <div class="header-actions"><button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button><a class="admin-link" href="login.html">Admin dashboard ↗</a><button class="cart-btn" id="cartButton">Bag <span id="cartCount">0</span></button></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+</header>
+<main id="home">
+  <section class="hero-wrap">
+    <div class="hero-topline"><span class="eyebrow">THE DEALZY EDIT</span><span class="hero-counter"><b id="slideCurrent">01</b> / 04</span></div>
+    <div class="hero" id="heroSlider">
+      <div class="hero-copy"><span class="pill" id="heroTag">WEEKEND SPECIAL</span><h1 id="heroTitle">Good finds.<br><em>Better prices.</em></h1><p id="heroDescription">Upgrade your everyday with handpicked essentials and deals worth opening your wallet for.</p><a href="#products" class="primary-btn">Explore collection <span>↗</span></a></div>
+      <div class="hero-art"><img id="heroImage" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&q=85" alt="Featured product"></div>
+      <div class="hero-controls"><button id="prevSlide" aria-label="Previous slide">←</button><button id="nextSlide" aria-label="Next slide">→</button></div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+  <section class="ticker" id="deals"><span>✳ SMART PICKS</span><span>✳ FRESH DROPS</span><span>✳ DEALS THAT DELIVER</span><span>✳ SMART PICKS</span></section>
+  <section class="products-section" id="products">
+    <div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Trending <em>right now.</em></h2></div><div class="product-tools"><input id="searchInput" type="search" placeholder="Search products…"><select id="categoryFilter"><option value="all">All products</option></select></div></div>
+    <div class="product-grid" id="productGrid"><div class="loading">Loading the good stuff…</div></div>
+    <p class="section-footnote">A little something for every wishlist.</p>
+  </section>
+</main>
+<footer id="footer"><a class="brand" href="#"><span class="brand-mark">D</span>dealzy<span class="brand-dot">.</span></a><p>Find your next favourite thing.</p><div class="footer-links"><a href="#home">Back to top ↑</a><a href="login.html">Admin</a></div><small>© <span id="year"></span> Dealzy. Made for smart shoppers.</small></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="api.js"></script><script src="app.js"></script>
+</body></html>
