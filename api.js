@@ -2,7 +2,7 @@
    Set your deployed Render backend URL here. Example:
    const API_BASE_URL = "https://dealzy-api.onrender.com/api";
 */
-const API_BASE_URL = "https://YOUR-RENDER-SERVICE.onrender.com/api";
+const API_BASE_URL = "https://dealzy-website.onrender.com";
 
 const DealzyAPI = (() => {
   const demoProducts = [
