@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const Product = require("./Product.js");
-const requireAdmin = require("./middleware/auth");
+const requireAdmin = require("./middlewareAuth.js");
 
 function validateProduct(body) {
   const { name, category, price, oldPrice, badge, image } = body || {};
