@@ -25,7 +25,7 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
 });
 app.use("/api/auth", require("./auth"));
-app.use("/api/products", require("./products"));
+app.use("/api/products", require("./products.js"));
 
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 app.use((err, req, res, next) => {
